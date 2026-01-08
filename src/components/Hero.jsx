@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import '../styles/Hero.css';
+import { useSoundManager } from '../hooks/useSoundManager';
 
 const Hero = ({ language }) => {
 
@@ -29,6 +30,8 @@ const Hero = ({ language }) => {
 
     const content = t[language];
 
+    const { playNextSound } = useSoundManager();
+
     return (
         <section className="hero-section">
             <video
@@ -56,12 +59,12 @@ const Hero = ({ language }) => {
                 <p className="hero-subtitle">
                     {language === 'en'
                         ? "Orchestrating the esoteric convergence of the MERN stack to manifest scalable paradigms of digital efficacy, transcending quotidian web experiences through algorithmic precision and aesthetic sublimity."
-                        : "Main Mujtaba hoon, Software Engineer aur Cyber Security Specialist. Cyber defaa (Security) aur software engineering mein meri 'kamaal' maharat aur gehra tajurba hasil hai, digital duniya mein Ai sb se khas hai."}
+                        : "Main Mujtaba hoon, Software Engineer aur Cyber Security Specialist. Cyber defaa (Security) aur software engineering mein meri 'kamaal' maharat aur gehra tajurba, digital duniya mein aapke asason ko mehfooz aur mustahkam banata hai."}
                 </p>
 
                 <div className="hero-buttons">
-                    <div className="btn-visual btn-primary">{content.btn1}</div>
-                    <div className="btn-visual btn-outline">{content.btn2}</div>
+                    <div className="btn-visual btn-primary" onClick={playNextSound}>{content.btn1}</div>
+                    <div className="btn-visual btn-outline" onClick={playNextSound}>{content.btn2}</div>
                 </div>
             </div>
         </section>
